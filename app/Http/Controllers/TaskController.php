@@ -31,10 +31,11 @@ class TaskController extends Controller
     {
         $request->validate([
             'title'=>'required|string|max:255|min:10',
-            'description'=>'nullable|string'
+            'description'=>'nullable|string',
+            'status'=>'required|in:Pending,Completed'
         ]);
 
-        Task::create($request->only('title','description'));
+        Task::create($request->only('title','description','status'));
         return redirect()->route('tasks.index')->with('success','Task created successfully');
     }
 
@@ -61,10 +62,11 @@ class TaskController extends Controller
     {
         $request->validate([
             'title'=>'required|string|max:255|min:10',
-            'description'=>'nullable|string'
+            'description'=>'nullable|string',
+            'status'=>'required|in:Pending,Completed'
         ]);
 
-        $task->update($request->only('title','description'));
+        $task->update($request->only('title','description','status'));
 
         return redirect()->route('tasks.index')->with('success','Task updated successfully.');
     }
