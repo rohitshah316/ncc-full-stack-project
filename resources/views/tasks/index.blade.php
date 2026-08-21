@@ -10,10 +10,26 @@
 
             <h2 class="mb-0">Task List</h2>
 
-            <a href="{{ route('tasks.create') }}" class="btn btn-success">
-                + Add New Task
-            </a>
+        
+<form action="{{ route('tasks.index') }}" method="GET" class="d-flex">
+    <input
+        type="text"
+        name="search"
+        class="form-control me-2"
+        placeholder="Search tasks..."
+        value="{{ request('search') }}"
+    >
 
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    @if(request('search'))
+        <a href="{{ route('tasks.index') }}" class="btn btn-secondary ms-2">
+            Clear
+        </a>
+    @endif
+</form>
         </div>
 
        @if(session('success'))
@@ -34,14 +50,13 @@
 
         <div class="table-responsive">
 
-            <table class="table table-hover align-middle">
+            <table class="table table-hover table-striped align-middle">
 
-                <thead class="table-dark">
+                <thead class="table-success">
 
                     <tr>
                         <th>ID</th>
                         <th>Title</th>
-                        <th>Description</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -60,9 +75,7 @@
                                 <strong>{{ $task->title }}</strong>
                             </td>
 
-                            <td>
-                                {{ $task->description }}
-                            </td>
+                    
 
                             <td>
     @if($task->status === 'Completed')
@@ -126,6 +139,10 @@
             </table>
 
         </div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ $tasks->links('pagination::bootstrap-5') }}
+</div>
 
     </div>
 

@@ -10,9 +10,14 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $tasks=Task::all();
+
+        $search=$request->input('search');
+
+        $tasks=Task::when($search,function($query,$search){
+            $query->where('title','like','%'.$search.'%')->orWhere('description','like','%'.$search.'%')->orWhere('status','like','%'.$search.'%')->orWhere('status', 'like', '%' . $search . '%');
+        })->paginate(3)->withQueryString();
         return view('tasks.index',compact('tasks'));
     }
 
